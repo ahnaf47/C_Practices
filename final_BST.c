@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+
 struct node
 {
     int data;
@@ -7,8 +8,10 @@ struct node
     struct node *right;
 };
 
+//Global variable for the root of the BST
 struct node *root = NULL;
 
+//Function to create a new node
 struct node *createnode(int x)
 {
     printf("Createnode function called\n");
@@ -19,6 +22,8 @@ struct node *createnode(int x)
     newnode->right = NULL;
     return newnode;
 }
+
+//Function to traverse the BST in inorder, preorder, or postorder
 void traverse(struct node *root)
 {
     if (root == NULL)
@@ -41,6 +46,8 @@ void traverse(struct node *root)
     traverse(root->right);
     */
 }
+
+//Function to insert a new node into the BST
 struct node *insertBST(struct node *root, int value)
 {
     if (root == NULL)
@@ -54,6 +61,8 @@ struct node *insertBST(struct node *root, int value)
 
     return root;
 }
+
+//Function to find the maximum value node in the BST
 struct node *findMax(struct node *root)
 {
     while (root->right != NULL)
@@ -62,6 +71,8 @@ struct node *findMax(struct node *root)
     }
     return root;
 }
+
+//Function to delete a node from the BST
 struct node *deleteBST(struct node *root, int value)
 {
     if (root == NULL)
