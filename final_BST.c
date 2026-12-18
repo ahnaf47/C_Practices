@@ -116,6 +116,102 @@ struct node *deleteBST(struct node *root, int value)
     }
     return root;
 }
+
+//Function to search an element in the BST
+void searchBST(struct node *root, int value)
+{
+    if(root == NULL)
+    {
+        printf("Element does not exist\n");
+        return;
+    }
+
+    if(root->data == value)
+    {
+        printf("Element exists in the BST\n");
+    }
+    else if(root->data < value)
+    {
+        searchBST(root->right, value);
+    }
+    else
+    {
+        searchBST(root->left, value);
+    }
+}
+
+//Function to find the minimum value node in the BST
+struct node *findMin(struct node *root)
+{
+    if(root == NULL)
+    {
+        return NULL;
+    }
+
+    while(root->left != NULL)
+    {
+        root = root->left;
+    }
+
+    return root;
+}
+
+//Function to count the leaf nodes in the BST or any subtree
+int countLeaf(struct node *root)
+{
+    if(root == NULL)
+    {
+        return 0;
+    }
+
+    if(root->left == NULL && root->right == NULL)
+    {
+        return 1;
+    }
+
+    return countLeaf(root->left) + countLeaf(root->right);
+
+    /*How to call it in main()
+For the entire tree:
+printf("Total leaf nodes: %d\n", countLeaf(root));
+
+
+For any subtree:
+printf("Leaf nodes in left subtree: %d\n", countLeaf(root->left));*/
+}
+
+//Function to find the height of the BST or any subtree
+int findHeight(struct node *root)
+{
+    if(root == NULL)
+    {
+        return -1;
+    }
+
+    int leftHeight = findHeight(root->left);
+    int rightHeight = findHeight(root->right);
+
+    if(leftHeight > rightHeight)
+    {
+        return leftHeight + 1;
+    }
+    else
+    {
+        return rightHeight + 1;
+    }
+
+    /*How to call it in main()
+For the entire tree:
+printf("Height of the tree: %d\n", findHeight(root));
+
+
+For the left subtree:
+printf("Height of left subtree: %d\n", findHeight(root->left));
+
+
+For the right subtree:
+printf("Height of right subtree: %d\n", findHeight(root->right));*/
+}
 int main()
 {
     root = insertBST(root, 10);
@@ -132,6 +228,8 @@ int main()
     printf("\nInorder traversal after deleting 10:\n");
     traverse(root);
     printf("\n");
+
+
 
     return 0;
 }
